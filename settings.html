@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - CyberShield</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-black text-white">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-gray-900 border-r border-green-500/20 z-50 transform transition-transform duration-300">
+        <div class="p-6">
+            <div class="flex items-center space-x-3 mb-8">
+                <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+                    <i data-lucide="shield" class="w-6 h-6 text-black"></i>
+                </div>
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-green-400 to-green-600 bg-clip-text text-transparent">
+                    CyberShield
+                </h1>
+            </div>
+            <nav class="space-y-2">
+                <a href="index.html" class="nav-item flex items-center space-x-3 p-3 rounded-lg hover:bg-green-500/10 hover:border-green-500/30 border border-transparent transition-all">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="encryption.html" class="nav-item flex items-center space-x-3 p-3 rounded-lg hover:bg-green-500/10 hover:border-green-500/30 border border-transparent transition-all">
+                    <i data-lucide="lock" class="w-5 h-5"></i>
+                    <span>Encryption</span>
+                </a>
+                <a href="decryption.html" class="nav-item flex items-center space-x-3 p-3 rounded-lg hover:bg-green-500/10 hover:border-green-500/30 border border-transparent transition-all">
+                    <i data-lucide="unlock" class="w-5 h-5"></i>
+                    <span>Decryption</span>
+                </a>
+                <a href="threats.html" class="nav-item flex items-center space-x-3 p-3 rounded-lg hover:bg-green-500/10 hover:border-green-500/30 border border-transparent transition-all">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                    <span>Threats</span>
+                </a>
+                <a href="settings.html" class="nav-item active flex items-center space-x-3 p-3 rounded-lg bg-green-500/10 border border-green-500/30">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-64 p-8 min-h-screen">
+        <!-- Header -->
+        <header class="mb-8">
+            <h2 class="text-3xl font-bold mb-2">Settings</h2>
+            <p class="text-gray-400">Configure your security preferences</p>
+        </header>
+
+        <div class="max-w-4xl">
+            <!-- Security Settings -->
+            <div class="bg-gray-900 border border-green-500/20 rounded-xl p-6 mb-6">
+                <h3 class="text-xl font-bold mb-6 flex items-center space-x-2">
+                    <i data-lucide="shield" class="w-6 h-6 text-green-400"></i>
+                    <span>Security Settings</span>
+                </h3>
+
+                <div class="space-y-6">
+                    <!-- Firewall Toggle -->
+                    <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg border border-gray-700">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Firewall</h4>
+                                <p class="text-sm text-gray-400">Enable network firewall protection</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="firewallToggle" checked onchange="handleToggle('firewall', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Data Backup Toggle -->
+                    <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg border border-gray-700">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="database" class="w-6 h-6 text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Data Backup</h4>
+                                <p class="text-sm text-gray-400">Automatically backup encrypted data</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="backupToggle" checked onchange="handleToggle('backup', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- 2FA Toggle -->
+                    <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg border border-gray-700">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="key" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Two-Factor Authentication</h4>
+                                <p class="text-sm text-gray-400">Require 2FA for all logins</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="twoFactorToggle" onchange="handleToggle('2fa', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Auto Threat Detection -->
+                    <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg border border-gray-700">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="alert-triangle" class="w-6 h-6 text-red-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Auto Threat Detection</h4>
+                                <p class="text-sm text-gray-400">Automatically scan and detect threats</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="threatDetectionToggle" checked onchange="handleToggle('threatDetection', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Email Notifications -->
+                    <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg border border-gray-700">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="mail" class="w-6 h-6 text-yellow-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Email Notifications</h4>
+                                <p class="text-sm text-gray-400">Receive email alerts for security events</p>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="emailNotificationsToggle" checked onchange="handleToggle('emailNotifications', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Encryption Settings -->
+            <div class="bg-gray-900 border border-green-500/20 rounded-xl p-6 mb-6">
+                <h3 class="text-xl font-bold mb-6 flex items-center space-x-2">
+                    <i data-lucide="lock" class="w-6 h-6 text-green-400"></i>
+                    <span>Encryption Settings</span>
+                </h3>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Default Encryption Method</label>
+                        <select class="input-field">
+                            <option value="aes">AES-256 (Recommended)</option>
+                            <option value="rsa">RSA-2048</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Key Rotation Interval</label>
+                        <select class="input-field">
+                            <option value="30">30 days</option>
+                            <option value="60">60 days</option>
+                            <option value="90">90 days</option>
+                            <option value="never">Never</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <button onclick="saveSettings()" class="btn-primary w-full">
+                <i data-lucide="save" class="w-5 h-5 inline mr-2"></i>
+                Save Settings
+            </button>
+        </div>
+    </main>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobileMenuBtn" class="lg:hidden fixed top-4 left-4 z-50 p-2 bg-gray-900 border border-green-500/20 rounded-lg">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+
+    <script src="js/app.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
+

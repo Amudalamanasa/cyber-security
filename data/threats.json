@@ -1,0 +1,103 @@
+[
+    {
+        "id": 1,
+        "type": "SQL Injection",
+        "severity": "high",
+        "source": "203.0.113.42",
+        "timestamp": "2024-01-15T10:30:00Z",
+        "description": "Attempted SQL injection attack detected in login form",
+        "status": "Blocked",
+        "affected": "Database Server"
+    },
+    {
+        "id": 2,
+        "type": "Brute Force",
+        "severity": "high",
+        "source": "198.51.100.23",
+        "timestamp": "2024-01-15T10:20:00Z",
+        "description": "Multiple failed login attempts from same IP address",
+        "status": "Blocked",
+        "affected": "Authentication System"
+    },
+    {
+        "id": 3,
+        "type": "XSS Attempt",
+        "severity": "medium",
+        "source": "192.168.1.105",
+        "timestamp": "2024-01-15T10:05:00Z",
+        "description": "Cross-site scripting payload detected in user input",
+        "status": "Blocked",
+        "affected": "Web Application"
+    },
+    {
+        "id": 4,
+        "type": "Unauthorized Access",
+        "severity": "high",
+        "source": "203.0.113.15",
+        "timestamp": "2024-01-15T09:50:00Z",
+        "description": "Attempted access to restricted admin panel",
+        "status": "Blocked",
+        "affected": "Admin Panel"
+    },
+    {
+        "id": 5,
+        "type": "Suspicious Login",
+        "severity": "medium",
+        "source": "192.168.1.89",
+        "timestamp": "2024-01-15T09:35:00Z",
+        "description": "Login from unusual geographic location",
+        "status": "Investigated",
+        "affected": "User Account"
+    },
+    {
+        "id": 6,
+        "type": "DDoS Attempt",
+        "severity": "high",
+        "source": "Multiple IPs",
+        "timestamp": "2024-01-15T09:15:00Z",
+        "description": "Distributed denial of service attack detected",
+        "status": "Mitigated",
+        "affected": "Web Server"
+    },
+    {
+        "id": 7,
+        "type": "Malware Detection",
+        "severity": "medium",
+        "source": "192.168.1.42",
+        "timestamp": "2024-01-15T08:55:00Z",
+        "description": "Suspicious file upload detected",
+        "status": "Quarantined",
+        "affected": "File Upload System"
+    },
+    {
+        "id": 8,
+        "type": "Port Scanning",
+        "severity": "low",
+        "source": "203.0.113.88",
+        "timestamp": "2024-01-15T08:30:00Z",
+        "description": "Port scanning activity detected from external IP",
+        "status": "Monitored",
+        "affected": "Network Infrastructure"
+    },
+    {
+        "id": 9,
+        "type": "Data Exfiltration",
+        "severity": "high",
+        "source": "Internal",
+        "timestamp": "2024-01-15T08:05:00Z",
+        "description": "Unusual data transfer volume detected",
+        "status": "Blocked",
+        "affected": "Database"
+    },
+    {
+        "id": 10,
+        "type": "Phishing Attempt",
+        "severity": "low",
+        "source": "External Email",
+        "timestamp": "2024-01-15T07:45:00Z",
+        "description": "Phishing email detected and blocked",
+        "status": "Blocked",
+        "affected": "Email System"
+    }
+]
+
